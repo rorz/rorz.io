@@ -2,16 +2,19 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { VaultLink } from "../vault/types.ts";
 import { findWikiEmbeds, findWikiLinks } from "../vault/wiki-link.ts";
-import type { ObsidianMarkdownProps, ResolveWikiImage, ResolveWikiLink } from "./types.ts";
+import type {
+  ObsidianMarkdownProps,
+  ResolveWikiImage,
+  ResolveWikiLink,
+  ResolveWikiVideo,
+} from "./types.ts";
 
 interface MarkdownNode {
   alt?: string;
   children?: MarkdownNode[];
   data?: {
-    hProperties?: {
-      height?: number;
-      width?: number;
-    };
+    hName?: string;
+    hProperties?: Record<string, boolean | number | string>;
   };
   type: string;
   url?: string;
@@ -23,17 +26,18 @@ interface WikiMatch {
   readonly label: string;
   readonly raw: string;
   readonly target: string;
-  readonly type: "image" | "link";
+  readonly type: "embed" | "link";
 }
 
 interface WikiTransformContext {
   readonly links: readonly VaultLink[];
   readonly resolveWikiImage: ResolveWikiImage;
   readonly resolveWikiLink: ResolveWikiLink;
+  readonly resolveWikiVideo: ResolveWikiVideo;
 }
 
 const defaultResolveWikiLink: ResolveWikiLink = (link) => link.resolvedPath ?? link.target;
-const defaultResolveWikiImage: ResolveWikiImage = () => null;
+const unresolvedEmbed = () => null;
 const imageDimensionsPattern = /^(\d+)(?:x(\d+))?$/u;
 
 const parseImageDimensions = (
@@ -106,12 +110,30 @@ const findWikiMatches = (value: string): readonly WikiMatch[] =>
     })),
     ...findWikiEmbeds(value).map((match) => ({
       ...match,
-      type: "image" as const,
+      type: "embed" as const,
     })),
   ].toSorted((left, right) => left.index - right.index);
 
 const createWikiNode = (match: WikiMatch, context: WikiTransformContext): MarkdownNode => {
-  if (match.type === "image") {
+  if (match.type === "embed") {
+    const videoUrl = context.resolveWikiVideo(match.target);
+
+    if (videoUrl !== null) {
+      return {
+        data: {
+          hName: "video",
+          hProperties: {
+            ariaLabel: match.label,
+            controls: true,
+            playsInline: true,
+            preload: "metadata",
+            src: videoUrl,
+          },
+        },
+        type: "video",
+      };
+    }
+
     const url = context.resolveWikiImage(match.target);
 
     if (url === null) {
@@ -217,20 +239,9 @@ const transformWikiLinks = (
   node.children = children;
 };
 
-const createWikiLinkPlugin =
-  (
-    links: readonly VaultLink[],
-    resolveWikiImage: ResolveWikiImage,
-    resolveWikiLink: ResolveWikiLink,
-  ) =>
-  () =>
-  (tree: MarkdownNode) => {
-    transformWikiLinks(tree, {
-      links,
-      resolveWikiImage,
-      resolveWikiLink,
-    });
-  };
+const createWikiLinkPlugin = (context: WikiTransformContext) => () => (tree: MarkdownNode) => {
+  transformWikiLinks(tree, context);
+};
 
 const transformExternalImageDimensions = (node: MarkdownNode) => {
   if (node.type === "image" && node.alt !== undefined) {
@@ -262,14 +273,20 @@ const ObsidianMarkdown = ({
   components,
   links = [],
   remarkRehypeOptions,
-  resolveWikiImage = defaultResolveWikiImage,
+  resolveWikiImage = unresolvedEmbed,
   resolveWikiLink = defaultResolveWikiLink,
+  resolveWikiVideo = unresolvedEmbed,
 }: ObsidianMarkdownProps) => (
   <Markdown
     components={components}
     remarkPlugins={[
       remarkGfm,
-      createWikiLinkPlugin(links, resolveWikiImage, resolveWikiLink),
+      createWikiLinkPlugin({
+        links,
+        resolveWikiImage,
+        resolveWikiLink,
+        resolveWikiVideo,
+      }),
       createExternalImageDimensionsPlugin,
     ]}
     remarkRehypeOptions={remarkRehypeOptions}

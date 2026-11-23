@@ -20,6 +20,16 @@ type MarkdownLinkProps = ComponentProps<"a"> & {
 };
 
 const externalLinkPattern = /^(?:[a-z][a-z\d+.-]*:|\/\/)/iu;
+const vaultPathSeparator = /[\\/]/u;
+const videoExtension = /\.(?:mp4|m4v)$/iu;
+
+const resolveWikiVideo = (target: string): string | null => {
+  const filename = target.split(vaultPathSeparator).at(-1);
+
+  return filename && videoExtension.test(filename)
+    ? `https://assets.rorz.io/videos/${encodeURIComponent(filename)}`
+    : null;
+};
 
 const MarkdownLink = ({
   children,
@@ -104,6 +114,7 @@ const VaultMarkdown = ({ beforeFootnotes, note }: VaultMarkdownProps) => (
     remarkRehypeOptions={markdownOptions}
     resolveWikiImage={note.resolveImage}
     resolveWikiLink={getVaultLinkUrl}
+    resolveWikiVideo={resolveWikiVideo}
   >
     {note.body}
   </ObsidianMarkdown>

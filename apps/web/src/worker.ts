@@ -2,11 +2,43 @@ import vinextHandler from "vinext/server/fetch-handler";
 import { handleThumbnailRequest, isThumbnailRequest } from "@/lib/image/thumbnail-worker.ts";
 import { postHogConfig } from "@/lib/posthog/config.ts";
 
+const CV_REQUEST_HEADERS = [
+  "if-match",
+  "if-modified-since",
+  "if-none-match",
+  "if-range",
+  "if-unmodified-since",
+  "range",
+];
 const POSTHOG_API_ORIGIN = "https://us.i.posthog.com";
 const POSTHOG_ASSET_ORIGIN = "https://us-assets.i.posthog.com";
 const NOT_FOUND_STATUS = 404;
 const TRAILING_SLASHES = /\/+$/u;
 const VINEXT_IMAGE_PATH = "/_next/image";
+
+const serveCv = (request: Request): Response | Promise<Response> => {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(null, {
+      headers: {
+        allow: "GET, HEAD",
+      },
+      status: 405,
+    });
+  }
+
+  const headers = new Headers();
+  for (const name of CV_REQUEST_HEADERS) {
+    const value = request.headers.get(name);
+    if (value !== null) {
+      headers.set(name, value);
+    }
+  }
+
+  return fetch("https://assets.rorz.io/documents/cv-2026.pdf", {
+    headers,
+    method: request.method,
+  });
+};
 
 const getProxyPath = (apiHost: string): string | null => {
   if (!apiHost.startsWith("/")) {
@@ -86,6 +118,10 @@ const proxyPostHogRequest = async (
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const requestUrl = new URL(request.url);
+
+    if (requestUrl.pathname === "/f/cv26.pdf") {
+      return serveCv(request);
+    }
 
     if (requestUrl.pathname === VINEXT_IMAGE_PATH) {
       return vinextHandler.fetch(request, env, ctx);

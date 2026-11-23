@@ -243,6 +243,7 @@ const post: VaultRenderer<"post"> = async ({ note: current, query }) => {
         href: parent.webPath,
         title: "Posts",
       }}
+      className="[&_.markdown_img]:border [&_.markdown_img]:border-accent"
       subtitle={
         <time dateTime={format("yyyy-MM-dd", current.properties.date)}>
           {format("do MMMM y", current.properties.date)}

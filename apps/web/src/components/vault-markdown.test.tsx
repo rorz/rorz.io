@@ -14,6 +14,7 @@ type MockImageProps = ComponentProps<"img"> & {
 
 const renderNextImage = mock((_properties: MockImageProps) => null);
 const externalImageUrl = "https://example.com/dithered.webp";
+const videoSourcePattern = /<video\b[^>]*\bsrc="(?<source>[^"]+)"/gu;
 
 mock.module("next/image", () => ({
   default: renderNextImage,
@@ -74,6 +75,24 @@ test("renders external Markdown images directly with parsed dimensions", () => {
     unoptimized: true,
     width: 640,
   });
+});
+
+test("resolves inline Obsidian video embeds to the hosted MP4 and M4V files", () => {
+  const html = renderToStaticMarkup(
+    <VaultMarkdown
+      note={{
+        body: `![[cloudflare-gameboy-demo.mp4]]
+
+![[video/Nara walk.m4v|Nara]]`,
+        resolveImage: () => null,
+      }}
+    />,
+  );
+
+  expect(Array.from(html.matchAll(videoSourcePattern), ({ groups }) => groups?.source)).toEqual([
+    "https://assets.rorz.io/videos/cloudflare-gameboy-demo.mp4",
+    "https://assets.rorz.io/videos/Nara%20walk.m4v",
+  ]);
 });
 
 test("puts the signup before footnotes and preserves the return link for each citation", () => {

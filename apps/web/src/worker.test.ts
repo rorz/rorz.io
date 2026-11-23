@@ -74,6 +74,41 @@ test("serves assets before falling back to Vinext for an asset miss", async () =
   expect(fetchAsset).toHaveBeenCalledTimes(2);
 });
 
+test("serves CV byte ranges from the fixed PDF URL without forwarding site credentials", async () => {
+  const range = "bytes=0-4";
+  const etag = '"cv-version"';
+  const partialContent = 206;
+  using fetchUpstream = spyOn(globalThis, "fetch").mockResolvedValue(
+    new Response("%PDF-", {
+      headers: {
+        "content-range": "bytes 0-4/100",
+        "content-type": "application/pdf",
+      },
+      status: partialContent,
+    }),
+  );
+  const request = new Request("https://rorz.io/f/cv26.pdf?download=1", {
+    headers: {
+      authorization: "Bearer private",
+      cookie: "session=private",
+      "if-range": etag,
+      range,
+    },
+  });
+
+  const response = await worker.fetch(request, createEnvironment(), createContext());
+  const upstream = new Request(...(fetchUpstream.mock.calls[0] ?? failUnexpectedCall()));
+  expect(upstream.url).toBe("https://assets.rorz.io/documents/cv-2026.pdf");
+  expect(Object.fromEntries(upstream.headers)).toEqual({
+    "if-range": etag,
+    range,
+  });
+  expect(response.status).toBe(partialContent);
+  expect(response.headers.get("content-range")).toBe("bytes 0-4/100");
+  expect(response.headers.get("content-type")).toBe("application/pdf");
+  expect(await response.text()).toBe("%PDF-");
+});
+
 test("caches analytics scripts as uncompressed JavaScript and preserves the body on a cache hit", async () => {
   const script = "globalThis.analyticsReady = true;";
   const writes: Promise<unknown>[] = [];

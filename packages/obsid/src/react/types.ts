@@ -4,6 +4,7 @@ import type { VaultLink } from "../vault/types.ts";
 
 type ResolveWikiLink = (link: VaultLink) => string;
 type ResolveWikiImage = (target: string) => string | null;
+type ResolveWikiVideo = (target: string) => string | null;
 
 interface ObsidianMarkdownProps {
   readonly children: string;
@@ -12,6 +13,7 @@ interface ObsidianMarkdownProps {
   readonly remarkRehypeOptions?: Options["remarkRehypeOptions"];
   readonly resolveWikiImage?: ResolveWikiImage;
   readonly resolveWikiLink?: ResolveWikiLink;
+  readonly resolveWikiVideo?: ResolveWikiVideo;
 }
 
 interface ObsidProps<Schema extends ObsidRenderedSchemaShape> {
@@ -19,4 +21,10 @@ interface ObsidProps<Schema extends ObsidRenderedSchemaShape> {
   readonly schema: Schema;
 }
 
-export type { ObsidianMarkdownProps, ObsidProps, ResolveWikiImage, ResolveWikiLink };
+export type {
+  ObsidianMarkdownProps,
+  ObsidProps,
+  ResolveWikiImage,
+  ResolveWikiLink,
+  ResolveWikiVideo,
+};
