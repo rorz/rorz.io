@@ -97,6 +97,17 @@ const markdownComponents: ObsidianMarkdownProps["components"] = {
       )}
     />
   ),
+  video: ({ node: _node, src, ...properties }) => (
+    <video
+      {...properties}
+      poster={
+        typeof src === "string" && videoExtension.test(src)
+          ? src.replace(videoExtension, ".thumbnail.png")
+          : undefined
+      }
+      src={src}
+    />
+  ),
 };
 
 const VaultMarkdown = ({ beforeFootnotes, note }: VaultMarkdownProps) => (

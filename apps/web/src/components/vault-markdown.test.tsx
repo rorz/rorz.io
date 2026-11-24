@@ -14,6 +14,7 @@ type MockImageProps = ComponentProps<"img"> & {
 
 const renderNextImage = mock((_properties: MockImageProps) => null);
 const externalImageUrl = "https://example.com/dithered.webp";
+const videoPosterPattern = /<video\b[^>]*\bposter="(?<poster>[^"]+)"/gu;
 const videoSourcePattern = /<video\b[^>]*\bsrc="(?<source>[^"]+)"/gu;
 
 mock.module("next/image", () => ({
@@ -77,7 +78,7 @@ test("renders external Markdown images directly with parsed dimensions", () => {
   });
 });
 
-test("resolves inline Obsidian video embeds to the hosted MP4 and M4V files", () => {
+test("resolves inline MP4 and M4V embeds with their hosted thumbnail images", () => {
   const html = renderToStaticMarkup(
     <VaultMarkdown
       note={{
@@ -92,6 +93,10 @@ test("resolves inline Obsidian video embeds to the hosted MP4 and M4V files", ()
   expect(Array.from(html.matchAll(videoSourcePattern), ({ groups }) => groups?.source)).toEqual([
     "https://assets.rorz.io/videos/cloudflare-gameboy-demo.mp4",
     "https://assets.rorz.io/videos/Nara%20walk.m4v",
+  ]);
+  expect(Array.from(html.matchAll(videoPosterPattern), ({ groups }) => groups?.poster)).toEqual([
+    "https://assets.rorz.io/videos/cloudflare-gameboy-demo.thumbnail.png",
+    "https://assets.rorz.io/videos/Nara%20walk.thumbnail.png",
   ]);
 });
 
