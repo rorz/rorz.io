@@ -16,13 +16,17 @@ type ListProps = {
 
 export const ListItem: FC<ListItemProps> = ({ title, href, decoration }) => (
   <li className="w-full">
-    <Link className="flex justify-between items-center w-full group pb-4" href={href}>
-      <span className="group-hover:underline underline-offset-2 decoration-1">{title}</span>
-      <div className="w-full flex-1 border-b -mt-2 border-zinc-100 dark:border-zinc-700 group-hover:border-zinc-800 dark:group-hover:border-zinc-200">
-        <span className="no-underline hover:no-underline">&nbsp;</span>
-      </div>
+    <Link className="group flex w-full items-end pb-4" href={href}>
+      <span className="relative min-w-0 flex-1 overflow-hidden pe-1 wrap-anywhere decoration-1 underline-offset-2 group-hover:underline">
+        {title}
+        {/* The line starts after the last word and clips at the edge of the title area. */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 w-full border-b border-zinc-100 group-hover:border-zinc-800 dark:border-zinc-700 dark:group-hover:border-zinc-200"
+        />
+      </span>
       {(decoration && (
-        <span className="group-hover:bg-black group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 bg-zinc-200 dark:bg-zinc-700 border-zinc-200 dark:border-zinc-700 px-2 pt-0.5 flex justify-end -mt-1.5 border-b group-hover:border-black dark:group-hover:border-zinc-100">
+        <span className="flex shrink-0 justify-end whitespace-nowrap border-b border-zinc-200 bg-zinc-200 px-2 pt-0.5 group-hover:border-black group-hover:bg-black group-hover:text-white dark:border-zinc-700 dark:bg-zinc-700 dark:group-hover:border-zinc-100 dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900">
           <span className="text-sm">{decoration}</span>
         </span>
       )) ??
