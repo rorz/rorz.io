@@ -13,6 +13,7 @@ It's a Bun monorepo:
 | [`apps/music`](apps/music/README.md)           | A shelf of published records and the PaulStretch audio editor at `music.rorz.io`.          |
 | [`apps/puzzles`](apps/puzzles/README.md)       | Interactive puzzle explorations                                                            |
 | `packages/almanac`                             | The directory for `rorz.io/almanac` and the Music and Puzzles home pages.                  |
+| `packages/analytics`                           | Shared cookieless PostHog setup for Music and Jevball.                                     |
 | `packages/obsid`                               | A work-in-progress package for turning Obsidian vault content into static pages.           |
 | `packages/scripts`                             | Repository maintenance scripts.                                                            |
 

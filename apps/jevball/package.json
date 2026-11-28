@@ -3,6 +3,7 @@
     "@fontsource/lacquer": "^5.3.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@rorz/analytics": "workspace:*",
     "@typesafe-ai/sdk": "^0.7.0",
     "posthog-js": "catalog:",
     "react": "catalog:",

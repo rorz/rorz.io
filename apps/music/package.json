@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@rorz/almanac": "workspace:*",
+    "@rorz/analytics": "workspace:*",
     "fft.js": "^4.0.4",
     "react": "catalog:",
     "react-dom": "catalog:"

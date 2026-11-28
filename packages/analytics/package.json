@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "posthog-js": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  },
+  "exports": "./src/index.ts",
+  "name": "@rorz/analytics",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module"
+}

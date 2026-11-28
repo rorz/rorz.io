@@ -172,3 +172,5 @@ const enhance = (shelf: HTMLElement) => {
 for (const shelf of document.querySelectorAll<HTMLElement>("[data-release-shelf]")) {
   enhance(shelf);
 }
+
+import("../analytics.ts").catch(reportError);

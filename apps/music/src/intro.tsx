@@ -21,12 +21,22 @@ const Intro = ({
         PaulStretch editor
       </h1>
       <p className="mt-2 text-sm leading-relaxed">
-        At 8×, a one-second piano note lasts eight seconds at the same pitch. PaulStretch moves
-        slowly through overlapping slices of the recording. It keeps the strength of each frequency,
-        randomises its phase, and blends the slices back together.
+        The{" "}
+        <a
+          className="underline decoration-neutral-400 underline-offset-2 hover:decoration-black focus-visible:outline-2"
+          href="https://www.paulnasca.com/algorithms-created-by-me#h.4c6i2abbt3xk"
+          rel="noreferrer"
+          target="_blank"
+        >
+          PaulStretch algorithm
+        </a>{" "}
+        is one of my favourite music production tools. You can make ethereal soundscapes by (what
+        feels like) just twiddling a few knobs and sliders. I was dissatisfied by existing online
+        tools, so I made this app for you to discover the algorithm here and experiment with it.
+        It's good enough to export audio for production-grade audio, too!
       </p>
       <p className="mt-2 text-neutral-600 text-xs">
-        Shape the sound as it plays, then export a WAV.
+        Load a file (or try an example), experiment with the controls, and export to WAV.
       </p>
       <SampleLinks active={active} open={onSample} />
     </div>

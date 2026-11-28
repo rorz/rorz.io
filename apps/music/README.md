@@ -20,6 +20,8 @@ Choose 16-bit PCM, 24-bit PCM, or 32-bit float under **Output**. Exports above 1
 
 Run `bun run dev:music` from the repository root. The music index is at `http://localhost:4449/` and the instrument is at `/stretch`. Use `bun run deploy:music:dry` to check the production package and `bun run deploy:music` to publish it.
 
+Both music pages send one cookieless `$pageview` to the shared PostHog project per page load, tagged with `app: "music"` and the Vite environment. The editor keeps uploads and edits on the device. The build includes SDK licences at `/licenses/dependencies.md`.
+
 ## Sample recordings
 
 **Glass study** was synthesised for this editor from fifteen strikes with decaying sine partials. Its generator reproduces the shipped stereo audio sample for sample. The repository has an MIT licence. The original recording has no separate public-domain dedication. [Generator](samples/glass-study.ts) · [Repository licence](../../LICENSE)

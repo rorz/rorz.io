@@ -24,6 +24,8 @@
 - [x] Give Stretch a bold black header, a white control area and a heavier outline around that section alone.
 - [x] Start the desktop sidebar and its divider directly below the intro. Align the track title and details row with Play in the waveform column as the sidebar resizes.
 - [x] Remove the byline link above the shared almanac heading on music, puzzles and rorz.io.
+- [x] Use Paul Nasca’s spelling, **PaulStretch**, and link the name in the intro directly to his algorithm description.
+- [x] Send one cookieless PostHog pageview from the music home and editor to the existing project, tagged with the music app and environment.
 
 ## Current review
 

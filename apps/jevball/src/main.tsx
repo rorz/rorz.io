@@ -1,5 +1,5 @@
+import { initAnalytics } from "@rorz/analytics";
 import { createRoot } from "react-dom/client";
-import { initAnalytics } from "./analytics.ts";
 import { App } from "./app.tsx";
 import "./styles.css";
 
@@ -8,4 +8,4 @@ if (!root) {
   throw new Error("Magic Jev Ball's root element is missing.");
 }
 createRoot(root).render(<App />);
-initAnalytics();
+initAnalytics("jevball", import.meta.env.MODE);

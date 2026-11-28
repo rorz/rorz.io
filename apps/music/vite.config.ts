@@ -38,6 +38,9 @@ const canonicalRoute: Connect.NextHandleFunction = (request, response, next) => 
 export default defineConfig({
   appType: "mpa",
   build: {
+    license: {
+      fileName: "licenses/dependencies.md",
+    },
     rolldownOptions: {
       input: [
         "index.html",
