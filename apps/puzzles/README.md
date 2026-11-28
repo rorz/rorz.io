@@ -1,6 +1,6 @@
 # Puzzles
 
-A collection of web views built with React, TypeScript, Vite, and Tailwind CSS, deployed as Cloudflare static assets. `/` is an empty black screen. View components live in `src/views/`.
+A collection of web views built with React, TypeScript, Vite, and Tailwind CSS, deployed as Cloudflare static assets. The home page shares its almanac with the main site and Music, with Puzzles outlined and shape packing linked first. View components live in `src/views/`.
 
 The [research journal](research/README.md) records the packing campaign, validated score history, unsuccessful experiments, corrected interpretations, and remaining avenues. Its [best-result snapshots](research/best/placements.json) and selected evidence are versioned alongside it.
 

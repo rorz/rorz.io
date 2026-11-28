@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@source "../../../packages/almanac/src";
+
+/* Keep native dragging, keyboard input and assistive technology on the same range control. */
+.sound-fader::-webkit-slider-runnable-track {
+  @apply h-3 bg-transparent;
+}
+.sound-fader::-moz-range-track {
+  @apply h-3 bg-transparent;
+}
+.sound-fader::-webkit-slider-thumb {
+  @apply size-3 appearance-none rounded-none border border-black bg-black;
+  background-image: linear-gradient(
+    to right,
+    transparent 45%,
+    var(--color-white) 45% 55%,
+    transparent 55%
+  );
+}
+.sound-fader::-moz-range-thumb {
+  @apply box-border size-3 rounded-none border border-black bg-black;
+  background-image: linear-gradient(
+    to right,
+    transparent 45%,
+    var(--color-white) 45% 55%,
+    transparent 55%
+  );
+}
+.sound-fader:active::-webkit-slider-thumb {
+  @apply border-red-600 bg-red-600;
+}
+.sound-fader:active::-moz-range-thumb {
+  @apply border-red-600 bg-red-600;
+}

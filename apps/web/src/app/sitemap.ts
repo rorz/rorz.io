@@ -13,6 +13,9 @@ import { getIndexableSiteEntries } from "@/lib/seo/site-content.ts";
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => [
   {
+    url: getAbsoluteUrl("/almanac"),
+  },
+  {
     url: getAbsoluteUrl("/resume"),
   },
   ...(await getIndexableSiteEntries()).map(({ note, route }) => {

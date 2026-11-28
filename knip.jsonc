@@ -38,6 +38,12 @@
       "entry": ["src/styles.css", "src/**/*.test.{ts,tsx}"],
       "project": ["src/**/*.{ts,tsx,css}"]
     },
+    "apps/music": {
+      "entry": ["src/styles.css", "src/**/*.test.{ts,tsx}"],
+      // Vite bundles the workspace's JSX via a relative import in vite.config.ts.
+      "ignoreDependencies": ["@rorz/almanac"],
+      "project": ["src/**/*.{ts,tsx,css}"]
+    },
     "apps/puzzles": {
       "entry": ["src/styles.css", "src/**/*.test.{ts,tsx}"],
       "project": ["src/**/*.{ts,tsx,css}"]

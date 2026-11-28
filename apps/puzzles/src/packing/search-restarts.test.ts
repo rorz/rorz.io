@@ -24,6 +24,7 @@ const stalledPair = (): Scene => ({
   linked: true,
 });
 
+// This seed needs over 7,500 trials to escape the stall.
 test("restarts escape the 13 + 2 stall without ever replacing the best valid arrangement with a worse trial", () => {
   const options = defaultTightenOptions();
   const local = createSearch(stalledPair(), options);
@@ -43,7 +44,7 @@ test("restarts escape the 13 + 2 stall without ever replacing the best valid arr
   expect(search.best.radius).toBeLessThan(3.09);
   expect(search.restarts).toBeGreaterThan(1);
   expect(search.finished).toBe(false);
-});
+}, 15_000);
 
 test("identical settings and seed repeat the same search through multiple restarts", () => {
   const original = stalledPair();

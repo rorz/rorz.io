@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
+    "@rorz/almanac": "workspace:*",
     "clsx": "catalog:",
     "date-fns": "^4.4.0",
     "obsid": "workspace:*",

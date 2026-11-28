@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@rorz/almanac": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

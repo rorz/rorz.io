@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "account_id": "8715fe32117162efcdfaf18fac4ce28d",
+  "assets": { "directory": "./dist", "html_handling": "drop-trailing-slash" },
+  "compatibility_date": "2026-11-28",
+  "name": "rorz-music",
+  "routes": [{ "custom_domain": true, "pattern": "music.rorz.io" }],
+  "workers_dev": false
+}

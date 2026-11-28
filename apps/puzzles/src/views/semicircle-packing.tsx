@@ -1,3 +1,4 @@
+import { AlmanacLink } from "@rorz/almanac";
 import { useMemo } from "react";
 import { PackingCanvas } from "../packing/canvas.tsx";
 import { nearbyContacts } from "../packing/clearance.ts";
@@ -54,14 +55,20 @@ const ShapePackingView = () => {
         <div className="flex items-center gap-3">
           <h1 className="font-mono text-sm font-bold">Semicircle packing</h1>
         </div>
-        <a
-          className="text-xs underline underline-offset-2"
-          href="https://www.paradigm.xyz/puzzles/packing/about"
-          rel="noreferrer"
-          target="_blank"
+        <nav
+          aria-label="Puzzle links"
+          className="flex items-center gap-3 text-xs underline-offset-2"
         >
-          Puzzle brief ↗
-        </a>
+          <a
+            className="underline"
+            href="https://www.paradigm.xyz/puzzles/packing/about"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Puzzle brief ↗
+          </a>
+          <AlmanacLink />
+        </nav>
       </header>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black px-3 py-2">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-xs">

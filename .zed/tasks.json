@@ -45,6 +45,17 @@
   },
   {
     "allow_concurrent_runs": false,
+    "args": ["run", "build:music"],
+    "command": "bun",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "on_success",
+    "label": "bun: build:music",
+    "reveal": "always",
+    "save": "all",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
     "args": ["run", "build:puzzles"],
     "command": "bun",
     "cwd": "$ZED_WORKTREE_ROOT",
@@ -210,6 +221,28 @@
   },
   {
     "allow_concurrent_runs": false,
+    "args": ["run", "deploy:music"],
+    "command": "bun",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "on_success",
+    "label": "bun: deploy:music",
+    "reveal": "always",
+    "save": "all",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
+    "args": ["run", "deploy:music:dry"],
+    "command": "bun",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "on_success",
+    "label": "bun: deploy:music:dry",
+    "reveal": "always",
+    "save": "all",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
     "args": ["run", "deploy:puzzles"],
     "command": "bun",
     "cwd": "$ZED_WORKTREE_ROOT",
@@ -314,6 +347,17 @@
     "cwd": "$ZED_WORKTREE_ROOT",
     "hide": "never",
     "label": "bun: dev:jevball",
+    "reveal": "always",
+    "save": "all",
+    "use_new_terminal": true
+  },
+  {
+    "allow_concurrent_runs": false,
+    "args": ["run", "dev:music"],
+    "command": "bun",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "never",
+    "label": "bun: dev:music",
     "reveal": "always",
     "save": "all",
     "use_new_terminal": true
@@ -479,6 +523,17 @@
     "cwd": "$ZED_WORKTREE_ROOT",
     "hide": "never",
     "label": "bun: start:jevball",
+    "reveal": "always",
+    "save": "all",
+    "use_new_terminal": true
+  },
+  {
+    "allow_concurrent_runs": false,
+    "args": ["run", "start:music"],
+    "command": "bun",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "never",
+    "label": "bun: start:music",
     "reveal": "always",
     "save": "all",
     "use_new_terminal": true

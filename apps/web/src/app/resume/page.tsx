@@ -50,7 +50,6 @@ const experience = [
       "A hard-pivot from Verdn (same company, different idea). Created realtime website personalisation tools using AI including: brand and design inference; image brand replacement; visitor detection with dynamic copy changes; and generative pages.",
     role: "Technical Co-Founder",
     title: "Kenobi",
-    // biome-ignore lint/security/noSecrets: This is an employment date range.
     year: "2025–2026",
   },
   {
