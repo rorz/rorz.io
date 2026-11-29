@@ -76,8 +76,8 @@ const SiteLayout = async ({ children }: { readonly children: ReactNode }) => {
           <ThemeToggles />
         </div>
       </div>
-      <footer className="mt-auto pt-12 pb-8">
-        <span className="font-sans text-xs text-zinc-500">
+      <footer className="mt-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 px-3 pt-12 pb-8 font-sans text-xs">
+        <span className="text-zinc-500">
           Content &copy; {new Date().getFullYear()} Rory McMeekin. Code is{" "}
           <a
             className="underline"
@@ -88,6 +88,12 @@ const SiteLayout = async ({ children }: { readonly children: ReactNode }) => {
             open source.
           </a>
         </span>
+        <Link
+          className="ms-auto bg-ink opacity-80 px-1.5 py-1 text-surface underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+          href="/almanac"
+        >
+          Lost? Explore the Almanac
+        </Link>
       </footer>
     </>
   );

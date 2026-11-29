@@ -2,19 +2,29 @@ import type { ReactNode } from "react";
 import { type AlmanacLocation, type Site, sites } from "./directory.ts";
 
 const pageLink =
-  "inline-block py-1 underline decoration-zinc-600 underline-offset-4 hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex items-center gap-2 py-1 underline decoration-zinc-600 underline-offset-4 hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2";
 
-interface SiteEntryProps {
-  readonly site: Site;
-  readonly here?: boolean;
+interface SiteContent {
+  /** The current site's contribution below its links. */
   readonly children?: ReactNode;
+  readonly pageIcons?: Readonly<Record<`/${string}`, ReactNode>> | undefined;
 }
 
-const SiteEntry = ({ site: { host, pages }, here = false, children }: SiteEntryProps) => {
+interface SiteEntryProps extends SiteContent {
+  readonly site: Site;
+  readonly here?: boolean;
+}
+
+const SiteEntry = ({
+  site: { host, pages },
+  here = false,
+  children,
+  pageIcons,
+}: SiteEntryProps) => {
   const origin = here ? "" : `https://${host}`;
   return (
     <li
-      className={`border px-3 py-2 ${here ? "mb-3 border-white" : "border-transparent border-t-zinc-800"}`}
+      className={`border px-3 py-2 ${here ? "almanac-fringe mb-3 border-white" : "border-transparent border-t-zinc-800"}`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 className="font-semibold">
@@ -26,7 +36,9 @@ const SiteEntry = ({ site: { host, pages }, here = false, children }: SiteEntryP
             {host}
           </a>
         </h2>
-        {here ? <span className="text-xs text-white">You are here</span> : null}
+        {here ? (
+          <span className="bg-red-400/20 px-1.5 py-0.5 text-xs text-red-300">You are here</span>
+        ) : null}
       </div>
       {pages !== undefined && (
         <ul className="mt-1 mb-1 border-l border-zinc-700 pl-3 text-zinc-300">
@@ -36,6 +48,7 @@ const SiteEntry = ({ site: { host, pages }, here = false, children }: SiteEntryP
                 className={here && featuredHere ? `${pageLink} font-semibold` : pageLink}
                 href={`${origin}${path}`}
               >
+                {pageIcons?.[path]}
                 {label}
               </a>
               {links !== undefined && (
@@ -58,17 +71,15 @@ const SiteEntry = ({ site: { host, pages }, here = false, children }: SiteEntryP
   );
 };
 
-interface AlmanacProps {
+interface AlmanacProps extends SiteContent {
   readonly current: AlmanacLocation;
-  /** The current site's contribution to its directory entry. */
-  readonly children?: ReactNode;
 }
 
-const Almanac = ({ current, children }: AlmanacProps) => {
+const Almanac = ({ current, children, pageIcons }: AlmanacProps) => {
   const local = sites.find(({ host }) => host === current);
 
   return (
-    <main className="min-h-dvh w-full bg-black px-5 py-7 text-zinc-100 scheme-dark sm:p-10">
+    <main className="isolate min-h-dvh w-full bg-black px-5 py-7 text-zinc-100 scheme-dark sm:p-10">
       <div className="max-w-md">
         <h1 className="mb-6 font-sans text-4xl leading-none font-semibold tracking-tighter">
           almanac
@@ -76,7 +87,7 @@ const Almanac = ({ current, children }: AlmanacProps) => {
         <nav aria-label="Almanac">
           <ul className="font-mono text-sm">
             {local !== undefined && (
-              <SiteEntry here={true} site={local}>
+              <SiteEntry here={true} pageIcons={pageIcons} site={local}>
                 {children}
               </SiteEntry>
             )}

@@ -64,6 +64,15 @@ export default defineConfig({
               Almanac,
               {
                 current: "music.rorz.io",
+                pageIcons: {
+                  "/stretch": createElement("img", {
+                    alt: "",
+                    className: "size-6 shrink-0",
+                    height: 24,
+                    src: "/paulstretch-icon.png",
+                    width: 24,
+                  }),
+                },
               },
               createElement(ReleaseShelf),
             ),

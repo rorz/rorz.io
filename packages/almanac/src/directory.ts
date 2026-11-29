@@ -96,7 +96,7 @@ const sites = [
     pages: [
       {
         featuredHere: true,
-        label: "stretch",
+        label: "PaulStretch Editor",
         path: "/stretch",
       },
     ],
@@ -105,7 +105,7 @@ const sites = [
     host: "puzzles.rorz.io",
     pages: [
       {
-        label: "shape packing",
+        label: "Semicircle Packing Explorer",
         path: "/semicircle-packing",
       },
     ],

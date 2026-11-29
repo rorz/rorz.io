@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../../packages/almanac/src";
+@import "../../../packages/almanac/src/styles.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

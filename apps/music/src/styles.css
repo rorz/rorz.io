@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../../packages/almanac/src";
+@import "../../../packages/almanac/src/styles.css";
 
 /* Keep native dragging, keyboard input and assistive technology on the same range control. */
 .sound-fader::-webkit-slider-runnable-track {

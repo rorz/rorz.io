@@ -1,0 +1,13 @@
+@source ".";
+
+@utility almanac-fringe {
+  @apply relative;
+
+  &::before {
+    @apply pointer-events-none absolute -inset-px -z-10 border border-transparent opacity-55;
+    content: "";
+    /* The 8px corner tiles are blank. Only the outer 4px of each edge contain dots. */
+    border-image: url("./stipple.png") 8 / 8px / 4px repeat;
+    image-rendering: pixelated;
+  }
+}

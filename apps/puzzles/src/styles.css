@@ -1,2 +1,2 @@
 @import "tailwindcss";
-@source "../../../packages/almanac/src";
+@import "../../../packages/almanac/src/styles.css";
