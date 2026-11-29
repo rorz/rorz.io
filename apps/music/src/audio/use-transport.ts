@@ -10,7 +10,8 @@ const useTransport = (source: Source, controls: PlaybackControls) => {
       source,
     ],
   );
-  const [playing, setPlaying] = useState(false);
+  const [state, setState] = useState<"paused" | "starting" | "playing">("paused");
+  const playing = state === "playing";
   const [frame, setFrame] = useState(controls.settings.start);
   const [error, setError] = useState("");
   const position = useRef(controls.settings.start);
@@ -63,24 +64,29 @@ const useTransport = (source: Source, controls: PlaybackControls) => {
     if (current !== undefined) {
       update(current);
       player.stop();
-      setPlaying(false);
+      setState("paused");
       return;
     }
     const { end, start } = controls.settings;
     setError("");
-    setPlaying(true);
-    player.play(
-      position.current >= end ? start : position.current,
-      controls,
-      (at) => {
-        update(at);
-        setPlaying(false);
-      },
-      (message) => {
-        setError(message);
-        setPlaying(false);
-      },
-    );
+    setState("starting");
+    const failed = (message: string) => {
+      setError(message);
+      setState("paused");
+    };
+    try {
+      player.play(position.current >= end ? start : position.current, controls, {
+        ended: (at) => {
+          update(at);
+          setState("paused");
+        },
+        failed,
+        started: () => setState("playing"),
+      });
+    } catch (cause) {
+      player.stop();
+      failed(cause instanceof Error ? cause.message : "Audio playback failed.");
+    }
   }, [
     controls,
     player,
@@ -97,6 +103,7 @@ const useTransport = (source: Source, controls: PlaybackControls) => {
     frame,
     playing,
     seek,
+    starting: state === "starting",
     toggle,
   };
 };

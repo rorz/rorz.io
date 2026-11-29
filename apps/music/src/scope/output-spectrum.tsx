@@ -29,6 +29,7 @@ const OutputSpectrum = ({
     const power = new Float32Array(levels.length);
     power.fill(Number.NEGATIVE_INFINITY);
     const live = cursor === null;
+    let analysisRate = rate;
     let active = true;
     let raf = 0;
     let last = Number.NEGATIVE_INFINITY;
@@ -42,7 +43,7 @@ const OutputSpectrum = ({
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const nyquist = rate / 2;
+      const nyquist = analysisRate / 2;
       if (live && readout.current) {
         let bin = 1;
         for (let k = 2; k < power.length - 1; k++) {
@@ -123,6 +124,7 @@ const OutputSpectrum = ({
       }
       last = now;
       const nodes = analysers() ?? [];
+      analysisRate = nodes[0]?.context.sampleRate ?? rate;
       power.fill(Number.NEGATIVE_INFINITY);
       for (const node of nodes) {
         node.getFloatFrequencyData(levels);

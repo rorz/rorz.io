@@ -88,7 +88,10 @@ const Studio = ({
       original,
     ],
   );
-  const { error, frame, playing, seek, toggle, analysers } = useTransport(source, controls);
+  const { error, frame, playing, starting, seek, toggle, analysers } = useTransport(
+    source,
+    controls,
+  );
   const wav = useExport(source, () => setExported(edit));
   const compare = useCallback(() => setOriginal((v) => !v), []);
   const toggleLoop = useCallback(() => setLoop((v) => !v), []);
@@ -192,10 +195,10 @@ const Studio = ({
             <button
               className="min-w-16 border border-black bg-black px-2.5 py-1 text-white text-xs hover:bg-neutral-700"
               onClick={toggle}
-              title="Play or pause (Space)"
+              title={starting ? "Cancel playback start" : "Play or pause (Space)"}
               type="button"
             >
-              {playing ? "Ⅱ Pause" : "▶ Play"}
+              {starting ? "Cancel" : playing ? "Ⅱ Pause" : "▶ Play"}
             </button>
             <button
               aria-label="Return to start"
@@ -269,6 +272,11 @@ const Studio = ({
             />
           </span>
         </div>
+        {error ? (
+          <p className="px-3 py-1 text-red-700 text-xs" role="alert">
+            {error}
+          </p>
+        ) : null}
         <Scope
           analysers={analysers}
           controls={controls}
@@ -279,11 +287,6 @@ const Studio = ({
           playing={playing}
           source={source}
         />
-        {error ? (
-          <p className="px-3 py-1 text-red-700 text-xs" role="alert">
-            {error}
-          </p>
-        ) : null}
       </section>
     </div>
   );

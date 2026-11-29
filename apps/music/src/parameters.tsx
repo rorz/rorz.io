@@ -1,4 +1,4 @@
-import { type ChangeEvent, useState } from "react";
+import { type ChangeEvent, useId, useState } from "react";
 import { defaults, type Effects } from "./audio/effects.ts";
 import { defaultWindowSize, outputFrames, type StretchSettings } from "./audio/stretch.ts";
 import type { Source } from "./audio/use-source.ts";
@@ -39,6 +39,7 @@ const gainMarks = [
   12,
 ];
 const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersProps) => {
+  const depthId = useId();
   const [expanded, setExpanded] = useState<string[]>([
     "Stretch",
   ]);
@@ -101,8 +102,8 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
         <FaderField
           change={changeWindow}
           choices={windowLengths}
-          hint="Shorter follows drum hits. Longer separates close pitches."
-          info={`Each slice spans ${size.toLocaleString("en-US")} samples at ${khz(rate)}. Each stop doubles the window. At 1×, the editor uses it only when a spectral effect or Freeze is active.`}
+          hint="Longer blends notes together."
+          info={`Each slice is ${size.toLocaleString("en-US")} samples at ${khz(rate)}. Shorter windows keep drum hits sharper. Longer windows separate close pitches.`}
           label="Window length"
           max={milliseconds(windowSizes[6])}
           min={milliseconds(windowSizes[0])}
@@ -111,7 +112,7 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
           unit="ms"
           value={milliseconds(size)}
         />
-        <FaderField {...fx("spread")} label="Spectral blur" max={100} min={0} step={1} unit="%" />
+        <FaderField {...fx("spread")} label="Blur" max={100} min={0} step={1} unit="%" />
         <FaderField {...fx("tone")} label="Noise ↔ tone" max={100} min={-100} step={1} unit="%" />
         <FaderField
           {...fx("shift")}
@@ -129,7 +130,7 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
       >
         <FaderField
           {...fx("harmonics")}
-          label="Filter mix"
+          label="Mix"
           max={100}
           min={0}
           offAtZero={true}
@@ -150,7 +151,7 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
             step={1}
             unit="Hz"
           />
-          <FaderField {...fx("partials")} label="Harmonic count" max={64} min={1} step={1} />
+          <FaderField {...fx("partials")} label="Harmonics" max={64} min={1} step={1} />
           <FaderField {...fx("bandwidth")} label="Bandwidth" max={200} min={5} step={1} unit="ct" />
         </fieldset>
       </Band>
@@ -159,7 +160,7 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
         title="EQ"
         value={
           effects.lowCut === 0 && effects.highCut === nyquist && effects.tilt === 0
-            ? "Full band"
+            ? "Flat"
             : "Active"
         }
       >
@@ -193,7 +194,7 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
         </div>
         <FaderField
           {...fx("tilt")}
-          label="Spectral tilt"
+          label="Tilt"
           max={6}
           min={-6}
           rotary="inline"
@@ -241,25 +242,20 @@ const Parameters = ({ depth, onDepth, onChange, settings, source }: ParametersPr
         ) : null}
         <div className="text-xs">
           <div className="flex items-center gap-1.5">
-            WAV bit depth
+            <label htmlFor={depthId}>Bit depth</label>
             <Info
-              label="WAV bit depth"
-              text="16-bit PCM makes the smallest file. 24-bit PCM stores quieter detail. 32-bit float also preserves peaks above 0 dB for further editing."
+              label="Bit depth"
+              text="16-bit makes the smallest WAV. 24-bit keeps finer detail. 32-bit float preserves peaks above 0 dBFS."
             />
           </div>
-          <select
-            aria-label="WAV bit depth"
-            className={select}
-            onChange={changeDepth}
-            value={depth}
-          >
+          <select className={select} id={depthId} onChange={changeDepth} value={depth}>
             <option value={16}>16-bit PCM</option>
             <option value={24}>24-bit PCM</option>
             <option value={32}>32-bit float</option>
           </select>
         </div>
         <p className="font-mono text-neutral-600 text-xs">
-          {khz(rate)} · {fileSize(dataSize(outputFrames(settings), numberOfChannels, depth))}
+          {fileSize(dataSize(outputFrames(settings), numberOfChannels, depth))}
         </p>
       </Band>
     </Sidebar>

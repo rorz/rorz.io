@@ -59,9 +59,20 @@ const Intro = ({
       </span>
       <span className="flex flex-col gap-1">
         <strong className="font-mono text-sm font-semibold">
-          {dragging ? "Release to open" : "Drop an audio file here"}
+          {dragging ? (
+            "Release to open"
+          ) : (
+            <>
+              <span className="hidden pointer-fine:inline">Drop an audio file here</span>
+              <span className="pointer-fine:hidden">Choose an audio file</span>
+            </>
+          )}
         </strong>
-        <span className="text-xs underline underline-offset-2">or choose a file…</span>
+        {!dragging && (
+          <span className="hidden text-xs underline underline-offset-2 pointer-fine:inline">
+            or choose a file…
+          </span>
+        )}
       </span>
     </button>
   </section>

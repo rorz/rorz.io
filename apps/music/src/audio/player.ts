@@ -7,15 +7,21 @@ interface Scheduled {
   node: AudioBufferSourceNode;
   time: number;
 }
+interface PlaybackEvents {
+  started: () => void;
+  ended: (at: number) => void;
+  failed: (message: string) => void;
+}
 interface Voice {
   controls: PlaybackControls;
+  dispose: () => void;
   jump: number | undefined;
   analysers: AnalyserNode[];
   gain: GainNode;
   nodes: Scheduled[];
   position: () => number;
 }
-const createPlayer = ({ buffer, context, engine }: Source) => {
+const createPlayer = ({ audio, buffer, engine }: Source) => {
   let active: Voice | undefined;
   const rate = buffer.sampleRate;
   const stop = () => {
@@ -24,22 +30,24 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
       return;
     }
     active = undefined;
-    const now = context.currentTime;
+    voice.dispose();
+    const now = voice.gain.context.currentTime;
     voice.gain.gain.cancelScheduledValues(now);
     voice.gain.gain.setTargetAtTime(0, now, 0.002);
     for (const { node } of voice.nodes) {
-      node.onended = null;
+      node.onended = () => node.disconnect();
       node.stop(now + 0.012);
     }
     globalThis.setTimeout(() => voice.gain.disconnect(), 30);
+    audio.release();
   };
   const play = (
     frame: number,
     controls: PlaybackControls,
-    ended: (at: number) => void,
-    failed: (message: string) => void,
+    { started, ended, failed }: PlaybackEvents,
   ) => {
     stop();
+    const context = audio.forPlayback();
     const { settings } = controls;
     let cursor: Slice = {
       loop: controls.loop,
@@ -49,6 +57,7 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
     let completed = frame;
     let tail = 0;
     let busy = false;
+    let clockRunning = false;
     const gain = context.createGain();
     gain.connect(context.destination);
     const split = context.createChannelSplitter(buffer.numberOfChannels);
@@ -66,9 +75,31 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
       },
     );
     const nodes: Scheduled[] = [];
+    const primer = context.createBufferSource();
+    primer.buffer = context.createBuffer(1, 1, context.sampleRate);
+    primer.connect(context.destination);
+    const interrupted = () => {
+      if (clockRunning && active === voice && context.state !== "running") {
+        const at = voice.position();
+        stop();
+        ended(at);
+      }
+    };
+    const deadline = globalThis.setTimeout(() => {
+      if (active === voice) {
+        fail(new Error("Audio didn’t start. Tap Play to retry."));
+        audio.close();
+      }
+    }, 5000);
     const voice: Voice = {
       analysers,
       controls,
+      dispose: () => {
+        globalThis.clearTimeout(deadline);
+        context.removeEventListener("statechange", interrupted);
+        primer.onended = null;
+        primer.disconnect();
+      },
       gain,
       jump: undefined,
       nodes,
@@ -109,7 +140,8 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
       node.buffer = block;
       node.connect(gain);
       const time = Math.max(context.currentTime + 0.004, tail);
-      if (tail === 0) {
+      const first = tail === 0;
+      if (first) {
         gain.gain.setValueAtTime(0, time);
         gain.gain.linearRampToValueAtTime(1, time + 0.004);
       }
@@ -122,6 +154,9 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
       nodes.push(scheduled);
       node.onended = finish(scheduled, count);
       node.start(time);
+      if (first) {
+        started();
+      }
     };
     const pump = async () => {
       if (busy || active !== voice) {
@@ -136,7 +171,9 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
           if (plan.count === 0) {
             if (!nodes.length) {
               active = undefined;
+              voice.dispose();
               gain.disconnect();
+              audio.release();
               ended(completed);
             }
             break;
@@ -159,7 +196,16 @@ const createPlayer = ({ buffer, context, engine }: Source) => {
         busy = false;
       }
     };
-    context.resume().then(pump).catch(fail);
+    context.addEventListener("statechange", interrupted);
+    // Start a source inside the tap. Its end confirms the audio clock is actually moving.
+    primer.onended = () => {
+      globalThis.clearTimeout(deadline);
+      clockRunning = true;
+      primer.disconnect();
+      pump();
+    };
+    primer.start();
+    context.resume().catch(fail);
   };
   return {
     analysers: () => active?.analysers,

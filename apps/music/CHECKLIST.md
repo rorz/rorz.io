@@ -26,6 +26,8 @@
 - [x] Remove the byline link above the shared almanac heading on music, puzzles and rorz.io.
 - [x] Use Paul Nasca’s spelling, **PaulStretch**, and link the name in the intro directly to his algorithm description.
 - [x] Send one cookieless PostHog pageview from the music home and editor to the existing project, tagged with the music app and environment.
+- [x] Start mobile audio on the first Play tap and request the media playback route on iOS. Measured stereo and mono output on an iPhone 17 Pro simulator and touch-enabled Chromium. Checked interruption and retry in WebKit.
+- [x] Shorten control labels and keep explanations behind the info buttons. Show a single file chooser prompt on touchscreens.
 
 ## Current review
 
