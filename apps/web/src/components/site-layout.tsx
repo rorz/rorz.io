@@ -54,10 +54,6 @@ const SiteLayout = async ({ children }: { readonly children: ReactNode }) => {
     href: getDirectoryHref(manifest.getWebPath, directory.resolvedPath, directory.target),
     label: directory.label,
   }));
-  navigationItems.push({
-    href: "/almanac",
-    label: "Almanac",
-  });
 
   return (
     <>
