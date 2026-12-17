@@ -26,6 +26,15 @@ const index = note("index", {
 const post = note("post", {
   ...dated,
   ...titled,
+  tags: p
+    .list()
+    .or(
+      p.text().transform((tag) => [
+        tag,
+      ]),
+    )
+    .nullish()
+    .transform((tags) => Array.from(new Set(tags?.map((tag) => tag.raw.trim()).filter(Boolean)))),
 });
 
 const place = note("place", {

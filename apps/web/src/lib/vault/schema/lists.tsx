@@ -5,6 +5,7 @@ import { EntryNavigation } from "@/components/entry-navigation.tsx";
 import { List, ListItem } from "@/components/list/index.tsx";
 import { OmniLink } from "@/components/omni-link.tsx";
 import { Page } from "@/components/page.tsx";
+import { PostMetadata } from "@/components/post-metadata.tsx";
 import { SectionHeading } from "@/components/section-heading.tsx";
 import { StarRating } from "@/components/star-rating.tsx";
 import { VaultMarkdown } from "@/components/vault-markdown.tsx";
@@ -114,6 +115,7 @@ const renderListEntries = (
       decoration={getDecoration(entry)}
       href={entry.webPath}
       key={entry.webPath}
+      tags={entry.kind === "post" ? entry.properties.tags : []}
       title={getListEntryTitle(entry)}
     />
   ));
@@ -244,11 +246,7 @@ const post: VaultRenderer<"post"> = async ({ note: current, query }) => {
         title: "Posts",
       }}
       className="[&_.markdown_img]:border [&_.markdown_img]:border-accent"
-      subtitle={
-        <time dateTime={format("yyyy-MM-dd", current.properties.date)}>
-          {format("do MMMM y", current.properties.date)}
-        </time>
-      }
+      subtitle={<PostMetadata date={current.properties.date} tags={current.properties.tags} />}
       title={current.properties.title ? renderText(current.properties.title) : current.name}
     >
       <VaultMarkdown beforeFootnotes={<WritingSignup />} note={current} />
